@@ -69,6 +69,8 @@ export async function connect(cfg) {
   await run(true);
   if (first) await start();
 }
+/** A key works for a year. Put a new one in place without disconnecting. */
+export async function newKey(token) { const ok = await check({ ...sync.cfg, token }); await S.setMeta('sync', ok); sync.cfg = ok; etag = null; hold = 0; await run(true); }
 export async function disconnect() { await S.setMeta('sync', null); sync.cfg = null; clearTimeout(timer); set('off'); }
 export function soon(ms = 0) { if (!sync.cfg) return; clearTimeout(timer); timer = setTimeout(() => run().catch(() => {}), ms); }
 

@@ -25,6 +25,7 @@ Data ek alag **private** repository `sweat-house-gym-data` mein save hota hai. U
 
 iPhone par pehle Share > **Add to Home Screen** karo, phir usi icon se app khol kar code paste karo.
 Key aur connection code password jaise hain. Kisi ko mat bhejna.
+Key ek saal chalti hai. Uske baad nayi key banao aur app mein **Use a new key** dabao.
 
 ## Kya-kya hai
 

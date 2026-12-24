@@ -25,7 +25,7 @@ function money(m, starts, ready) {
 function read(form, starts) {
   const e = form.elements, v = vals(form), other = v.planId === 'other', p = other ? { id: 'other', name: `${v.on} ${v.ou}${+v.on === 1 ? '' : 's'}`, n: Math.max(1, +v.on || 1), unit: v.ou, pause: 0, price: null } : S.get('plans', v.planId);
   const ask = !p || p.price == null, price = ask ? +v.price || 0 : p.price, h = starts && starts.find(x => x.k === v.how), up = h && h.k === 'swap';
-  let disc = /%\s*$/.test(v.discount) ? Math.round(price * Math.min(100, parseFloat(v.discount) || 0) / 100) : +v.discount || 0;
+  let disc = /%\s*$/.test(v.discount) ? Math.round(price * Math.min(100, parseFloat(v.discount) || 0) / 100) : Math.max(0, +v.discount || 0);
   disc = Math.min(price, disc + (up ? h.credit : 0));
   const extras = $$('.checks input:checked', form).map(c => ({ name: c.dataset.n, price: +c.dataset.p, rate: c.dataset.r, sac: c.dataset.s }));
   $$('.xrow', form).forEach(r => { const [n, a] = $$('input', r); if (n.value.trim() && +a.value) extras.push({ name: n.value.trim(), price: +a.value }); });
@@ -50,7 +50,9 @@ function wire(form, starts) {
 }
 /** Final checks shared by joining and renewal. Returns the sale with the amount paid. */
 function finish(form, starts) {
-  const { sale, ask } = read(form, starts); if (ask && !sale.price && !form.elements.price.value) throw new Error('Write the fees for this plan. Write 0 if it is free.');
+  const { sale, ask } = read(form, starts), far = Math.abs(L.diff(L.today(), sale.start));
+  if (far > 366) throw new Error(`Check the start date: ${dt(sale.start)}.`); if (sale.date > L.today()) throw new Error('The bill date cannot be after today.');
+  if (ask && !sale.price && !form.elements.price.value) throw new Error('Write the fees for this plan. Write 0 if it is free.');
   if (sale.pay === 'part' && !(sale.part > 0)) throw new Error('Write the amount received, or choose "Nothing yet".');
   if (sale.pay === 'part' && sale.part > +form.dataset.total) throw new Error(`The bill is ${form.dataset.total}. The amount received is more than that.`);
   return { ...sale, paid: +form.dataset.paid };
