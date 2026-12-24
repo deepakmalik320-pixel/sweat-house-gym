@@ -162,7 +162,10 @@ export async function owner() {
 }
 
 // ---------- files ----------
+/** The sample copy shown inside Claude cannot print or save files. */
+export const realOnly = () => { if (window.GYM_DEMO) throw new Error('Print and downloads work in the real app, not in this sample.'); };
 export function download(name, data, type) {
+  realOnly();
   const b = data instanceof Blob ? data : new Blob([data], { type }), a = document.createElement('a');
   a.href = URL.createObjectURL(b); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }

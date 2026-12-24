@@ -4,7 +4,7 @@ import * as S from './store.js';
 import * as L from './logic.js';
 import * as O from './ops.js';
 import { encode } from './vendor/uqr.js';
-import { theme, logoSvg, dt, tm, inr, $, html } from './ui.js';
+import { theme, logoSvg, dt, tm, inr, $, html, realOnly } from './ui.js';
 
 const INK = '#15181A', MUT = '#5B6460', LINE = '#D5DAD4', K = 3;   // K: drawing scale, sharp enough for print
 class Pen {
@@ -152,12 +152,14 @@ export async function toPdf(canvas, widthMm) {
   return new Blob(parts, { type: 'application/pdf' });
 }
 export function printCanvas(canvas, size) {
+  realOnly();
   const box = $('#print'); box.innerHTML = String(html`<img alt="">`); const im = $('img', box);
   let st = $('#pagesize'); if (!st) { st = document.createElement('style'); st.id = 'pagesize'; document.head.append(st); } st.textContent = `@page{size:${size};margin:0}`;
   im.onload = () => { window.print(); }; im.src = canvas.toDataURL('image/png');
 }
 /** On a phone, open the share sheet with the PDF (WhatsApp is there). On a computer, download it. */
 export async function sharePdf(canvas, mm, name, text) {
+  realOnly();
   const file = new File([await toPdf(canvas, mm)], name, { type: 'application/pdf' });
   if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text }); return 'shared'; } catch (e) { if (e.name === 'AbortError') return 'stopped'; } }
   const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); return 'saved';

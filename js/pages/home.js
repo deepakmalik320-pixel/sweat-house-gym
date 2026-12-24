@@ -41,7 +41,8 @@ export default {
   sub: () => `${dw(L.today())}, ${dt(L.today())}`,
 };
 function note() {
+  if (S.state.name !== 'gym') return html`<div class="banner">${icon('users')}<p><b>This is a sample gym.</b> Names and money here are made up. Try anything; do not add real members here.</p>${window.GYM_DEMO ? '' : html`<a class="btn sm" href="${location.pathname}">Go to real app</a>`}</div>`;
   if (!S.state.saved) return html`<div class="banner bad">${icon('warn')}<p><b>This browser is not saving data.</b> Private or preview windows do this. Open the app in a normal Chrome window before real use.</p></div>`;
-  if (sync.cfg || S.state.name !== 'gym') return '';
+  if (sync.cfg) return '';
   return S.all('members').length ? html`<div class="banner">${icon('cloud')}<p><b>Your data is only on this device.</b> Turn on online sync to see it on your phone too, and to be safe if this device breaks.</p>${link('Set up', '#/settings/sync', { small: true })}</div>` : '';
 }

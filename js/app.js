@@ -30,7 +30,7 @@ function shell(w) {
 function paintSync() {
   const e = $('#sync'); if (!e) return; const t = sync.at ? new Date(sync.at).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }) : '';
   const [c, x] = S.state.name !== 'gym' ? ['demo', 'Sample data'] : { off: ['off', 'Only on this device'], busy: ['busy', 'Saving online'], ok: ['ok', `Saved online ${t}`], offline: ['offline', 'No internet, saved here'], wait: ['busy', 'GitHub is busy, will send soon'], error: ['error', 'Sync needs attention'] }[sync.status];
-  e.innerHTML = String(S.state.name !== 'gym' ? html`<a class="demo" href="${location.pathname}">Sample data. <b>Go to real app</b></a>` : html`<a href="#/settings/sync" class="${c}"><i></i>${x}</a>`);
+  e.innerHTML = String(S.state.name !== 'gym' ? (window.GYM_DEMO ? html`<a class="demo" href="#/"><b>Sample data</b></a>` : html`<a class="demo" href="${location.pathname}">Sample data. <b>Go to real app</b></a>`) : html`<a href="#/settings/sync" class="${c}"><i></i>${x}</a>`);
 }
 function draw(keepScroll) {
   const w = where(), p = w.page, main = $('#main'), y = keepScroll ? scrollY : 0;
